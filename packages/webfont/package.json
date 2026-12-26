@@ -1,0 +1,33 @@
+{
+  "name": "ancolia-mono",
+  "version": "1.0.0",
+  "description": "Ancolia Mono, a monospaced variable font for code.",
+  "license": "MIT",
+  "homepage": "https://ancolia.afran.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AfranioCaires/ancolia.git",
+    "directory": "packages/webfont"
+  },
+  "keywords": [
+    "font",
+    "monospace",
+    "variable-font",
+    "ligatures",
+    "programming"
+  ],
+  "style": "index.css",
+  "main": "index.css",
+  "exports": {
+    ".": "./index.css",
+    "./index.css": "./index.css",
+    "./ancolia-mono.woff2": "./ancolia-mono.woff2"
+  },
+  "files": [
+    "index.css",
+    "ancolia-mono.woff2"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}
