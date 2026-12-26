@@ -1,0 +1,64 @@
+name: Checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Code and drawings
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/font
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv venv --python 3.13
+      - run: uv pip install -e ".[dev]"
+      - run: uv run --no-sync ruff check src tests
+      - run: uv run --no-sync ruff format --check src tests
+      - run: uv run --no-sync pytest
+
+  fonts:
+    name: Fonts and website
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/font
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv venv --python 3.13
+      - run: uv pip install -e ".[web]"
+      - run: uv run --no-sync ancolia build --nerd
+      - run: uv run --no-sync ancolia web-data
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Build the website
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Font Bakery, variable
+        run: uvx fontbakery check-universal --config fontbakery.yaml -l WARN -C dist/AncoliaMono\[*.ttf
+      - name: Font Bakery, static
+        run: uvx fontbakery check-universal --config fontbakery.yaml -l WARN -C dist/AncoliaMono-*.ttf
+      - name: Font Bakery, Nerd Font
+        run: uvx fontbakery check-universal --config fontbakery.yaml -l WARN -C dist/AncoliaMonoNerdFont-*.ttf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ancolia-mono
+          path: packages/font/dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: page-data
+          path: apps/web/src/generated/
+          if-no-files-found: error

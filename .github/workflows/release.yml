@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version and changelog
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+  # A tag made by a workflow does not start another one, so publishing continues here.
+  checks:
+    needs: version
+    if: needs.version.outputs.created == 'true'
+    uses: ./.github/workflows/checks.yml
+
+  github:
+    name: Attach the fonts
+    needs: [version, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ancolia-mono
+          path: dist
+      - name: Compress
+        run: |
+          zip -j "AncoliaMono-$TAG.zip" LICENSE dist/AncoliaMono-*.ttf dist/AncoliaMono\[*
+          zip -j "AncoliaMonoNerdFont-$TAG.zip" LICENSE dist/AncoliaMonoNerdFont-*.ttf
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" ./*.zip --repo "$GITHUB_REPOSITORY"
+
+  npm:
+    name: Publish to npm
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v8
+        with:
+          name: ancolia-mono
+          path: dist
+      - name: Assemble the package
+        run: |
+          cp dist/AncoliaMono\[*.woff2 packages/webfont/ancolia-mono.woff2
+          cp LICENSE packages/webfont/
+      - run: npm publish --access public
+        working-directory: packages/webfont
