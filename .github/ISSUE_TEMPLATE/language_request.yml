@@ -1,0 +1,16 @@
+name: Request a language
+description: The font lacks letters of your language
+title: "Language: "
+labels: [language]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: letters
+    attributes:
+      label: Missing letters
+      description: If you know them, paste the letters or a sentence that does not look right.

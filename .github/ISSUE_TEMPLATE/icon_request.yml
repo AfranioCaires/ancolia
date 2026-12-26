@@ -1,0 +1,25 @@
+name: Request an icon
+description: An icon is missing from the Nerd Font version
+title: "Icon: "
+labels: [icon]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Blood
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official drawing
+      description: Link to the SVG or to the brand page.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License of the drawing
+      placeholder: MIT

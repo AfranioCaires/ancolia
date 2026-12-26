@@ -1,0 +1,17 @@
+name: Suggest a feature
+description: A ligature, an alternate or anything else you miss
+title: "Feature: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: Describe the problem before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: Code, or a picture of what you have in mind.
