@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.cache/
+.local/
+*.local.md
+dist/
+node_modules/
+.astro/
+.vercel/
+apps/web/src/generated/
+packages/webfont/LICENSE
+packages/webfont/*.woff2

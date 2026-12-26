@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ancolia"
+version = "1.0.0"
+description = "Ancolia Mono, a variable font for code"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["fonttools[woff]>=4.50", "skia-pathops>=0.8", "ttfautohint-py>=0.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "uharfbuzz>=0.39"]
+web = ["gflanguages>=0.7", "hyperglot>=0.7", "langcodes[data]>=3.4"]
+
+[project.scripts]
+ancolia = "ancolia.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ancolia"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+cache_dir = ".cache/pytest"
+
+[tool.ruff]
+cache-dir = ".cache/ruff"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C90", "PLR", "RET", "RUF", "SIM", "UP"]
+ignore = [
+  "PLR0913", "PLR0917", # A drawing tool takes the coordinates of what it draws.
+  "RUF001",
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pylint]
+max-statements = 25
+allow-magic-value-types = ["str"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]
