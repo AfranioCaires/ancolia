@@ -30,11 +30,7 @@ jobs:
         working-directory: packages/font
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
-      - run: uv venv --python 3.13
-      - run: uv pip install -e ".[web]"
-      - run: uv run --no-sync ancolia build --nerd
-      - run: uv run --no-sync ancolia web-data
+      - uses: ./.github/actions/build-fonts
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -52,13 +48,3 @@ jobs:
         run: uvx fontbakery check-universal --config fontbakery.yaml -l WARN -C dist/AncoliaMono-*.ttf
       - name: Font Bakery, Nerd Font
         run: uvx fontbakery check-universal --config fontbakery.yaml -l WARN -C dist/AncoliaMonoNerdFont-*.ttf
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ancolia-mono
-          path: packages/font/dist/
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v7
-        with:
-          name: page-data
-          path: apps/web/src/generated/
-          if-no-files-found: error

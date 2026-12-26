@@ -38,14 +38,11 @@ jobs:
       TAG: ${{ needs.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: ancolia-mono
-          path: dist
+      - uses: ./.github/actions/build-fonts
       - name: Compress
         run: |
-          zip -j "AncoliaMono-$TAG.zip" LICENSE dist/AncoliaMono-*.ttf dist/AncoliaMono\[*
-          zip -j "AncoliaMonoNerdFont-$TAG.zip" LICENSE dist/AncoliaMonoNerdFont-*.ttf
+          zip -j "AncoliaMono-$TAG.zip" LICENSE packages/font/dist/AncoliaMono-*.ttf packages/font/dist/AncoliaMono\[*
+          zip -j "AncoliaMonoNerdFont-$TAG.zip" LICENSE packages/font/dist/AncoliaMonoNerdFont-*.ttf
       - name: Upload
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,13 +61,10 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - uses: actions/download-artifact@v8
-        with:
-          name: ancolia-mono
-          path: dist
+      - uses: ./.github/actions/build-fonts
       - name: Assemble the package
         run: |
-          cp dist/AncoliaMono\[*.woff2 packages/webfont/ancolia-mono.woff2
+          cp packages/font/dist/AncoliaMono\[*.woff2 packages/webfont/ancolia-mono.woff2
           cp LICENSE packages/webfont/
       - run: npm publish --access public
         working-directory: packages/webfont

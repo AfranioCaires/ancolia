@@ -1,0 +1,17 @@
+name: Build the fonts
+description: Writes every font to packages/font/dist and the website data to apps/web/src/generated
+
+# Each job that needs the fonts builds them: it takes under a minute, and passing
+# them between jobs would use the artifact storage of the account.
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.2
+    - name: Build
+      shell: bash
+      working-directory: packages/font
+      run: |
+        uv venv --python 3.13
+        uv pip install -e ".[web]"
+        uv run --no-sync ancolia build --nerd
+        uv run --no-sync ancolia web-data
