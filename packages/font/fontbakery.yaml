@@ -1,0 +1,5 @@
+exclude_checks:
+  # Four axes do not fit the 31 characters of old Windows menus; the static fonts do.
+  - name/family_and_style_max_length
+  # Only the variable font has STAT; the static ones link by name and fsSelection.
+  - opentype/STAT/ital_axis
