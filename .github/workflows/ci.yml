@@ -29,9 +29,6 @@ jobs:
       VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    defaults:
-      run:
-        working-directory: apps/web
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -39,6 +36,7 @@ jobs:
           node-version: 24
       - uses: ./.github/actions/build-fonts
       # Vercel cannot build it: the page needs the font, which Python generates.
+      # Runs from the root because the Vercel project already points to apps/web.
       - run: npm install --global vercel@69.10.0
       - run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
       - run: vercel build --prod --token="$VERCEL_TOKEN"
