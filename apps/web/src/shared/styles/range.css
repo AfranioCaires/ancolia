@@ -1,0 +1,40 @@
+input[type="range"] {
+  --at: 0%;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  background: linear-gradient(var(--glow), var(--glow)) 0 / var(--at) 100% no-repeat var(--dip);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  appearance: none;
+  background: var(--fg);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  background: var(--dip);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 8px;
+  background: var(--glow);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--fg);
+}

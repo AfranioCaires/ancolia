@@ -1,0 +1,95 @@
+---
+import Choice from "../../shared/choice/Choice.astro";
+import { readData } from "../../shared/data/build";
+import Text from "../../shared/i18n/Text.astro";
+import { label } from "../../shared/i18n/attributes";
+import { DEFAULT_SAMPLE, SAMPLE_NAMES } from "./code-samples";
+import { FIRST_CELLS } from "./ligatures";
+
+const { ligatures } = readData("characters");
+---
+
+<section class="section">
+  <div class="row">
+    <Text as="h2" of="ligatures" />
+    <Choice
+      name="ligatures"
+      chosen="on"
+      options={[
+        { value: "on", key: "together" },
+        { value: "off", key: "separate" },
+      ]}
+      {...label("ligatures")}
+    />
+  </div>
+  <div>
+    <Choice
+      name="sample"
+      class="samples"
+      chosen={DEFAULT_SAMPLE}
+      options={SAMPLE_NAMES.map((name) => ({ value: name, name }))}
+      {...label("language")}
+    />
+  </div>
+  <div class="code example"></div>
+  <div class="ligatures">
+    {ligatures.map(({ text }, i) => (
+      <button type="button" class="tile" value={text} hidden={i >= FIRST_CELLS.wide}>
+        {text}
+      </button>
+    ))}
+  </div>
+  <button class="quiet all-ligatures" type="button"></button>
+</section>
+
+<script>
+  import { startLigatures } from "./ligatures";
+
+  startLigatures();
+</script>
+
+<style is:global>
+  .example {
+    padding: clamp(20px, 3.4cqw, 56px);
+    overflow-x: auto;
+    background: var(--dip);
+    font-size: clamp(12.5px, 2cqw, 27px);
+    font-feature-settings: var(--features);
+    font-variation-settings: var(--axes);
+    line-height: 1.75;
+    white-space: pre;
+  }
+  .ligatures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(132px, 30%), 1fr));
+    gap: 8px;
+  }
+  .ligatures button {
+    height: 84px;
+    overflow: hidden;
+    font-size: 32px;
+    white-space: pre;
+    transition:
+      letter-spacing 0.4s var(--ease),
+      background-color 0.3s;
+  }
+  .ligatures.separate button,
+  .ligatures button[aria-pressed="true"] {
+    font-feature-settings: "calt" 0;
+  }
+  .ligatures button[aria-pressed="true"] {
+    letter-spacing: 10px;
+  }
+  @container (max-width: 700px) {
+    .samples {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .samples button {
+      grid-column: span 2;
+    }
+    .samples button:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+</style>

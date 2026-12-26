@@ -1,0 +1,70 @@
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --axes: "wght" 400;
+  --features: normal;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+h2 {
+  text-indent: var(--overhang, 0);
+  font-size: clamp(30px, 4.6cqw, 60px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    opacity 0.3s,
+    transform 0.25s var(--ease);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--glow);
+  color: var(--bg);
+}

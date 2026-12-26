@@ -1,0 +1,98 @@
+---
+import { WEIGHT } from "../../shared/font/axes";
+import { label } from "../../shared/i18n/attributes";
+import en from "../../shared/i18n/words/en";
+import { LETTERS, STRIPS } from "./strips";
+---
+
+<section class="section" {...label("weights")}>
+  <div class="weights">
+    {STRIPS.map(({ weight, back, ink }) => (
+      <button
+        type="button"
+        class:list={{ open: weight === WEIGHT.regular }}
+        value={weight}
+        aria-label={`${en.weight} ${weight}`}
+        aria-pressed={weight === WEIGHT.regular}
+        style={{ "--back": back, "--ink": ink }}
+      >
+        <span style={{ fontWeight: weight }}>{LETTERS[0]}</span>
+        <small>{weight}</small>
+      </button>
+    ))}
+  </div>
+  <div class="letters" role="group" {...label("letter")}>
+    {LETTERS.map((letter, i) => (
+      <button type="button" class="plain" aria-pressed={i === 0}>
+        {letter}
+      </button>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { startWeights } from "./weights";
+
+  startWeights();
+</script>
+
+<style is:global>
+  .weights {
+    display: flex;
+    height: clamp(280px, 34cqw, 520px);
+  }
+  .weights button {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--back);
+    color: var(--ink);
+    transition: flex-grow 0.7s var(--ease);
+  }
+  .weights .open {
+    flex-grow: 3;
+  }
+  .weights span {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    font-size: 30cqw;
+    line-height: 1;
+    transform: translate(-50%, -50%) scale(0.42);
+    transition: transform 0.7s var(--ease);
+  }
+  .weights .open span {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .weights small {
+    position: absolute;
+    inset: auto 0 16px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .letters {
+    display: flex;
+    gap: 4px;
+  }
+  .letters button {
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+  @container (max-width: 700px) {
+    .weights .open {
+      flex-grow: 4.5;
+    }
+    .weights button:not(.open) small {
+      opacity: 0;
+    }
+    .letters {
+      gap: 0;
+    }
+    .letters button {
+      flex: 1 1 0;
+      width: auto;
+    }
+  }
+</style>

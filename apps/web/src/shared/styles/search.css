@@ -1,0 +1,32 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 clamp(16px, 2.4cqw, 24px);
+  background: var(--dip);
+}
+
+.search:focus-within {
+  outline: 2px solid var(--fg);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  caret-color: var(--glow);
+  font-size: clamp(20px, 2.4cqw, 28px);
+}
+
+.search input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}

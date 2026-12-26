@@ -1,0 +1,12 @@
+---
+import CopyButton from "../../shared/copy/CopyButton.astro";
+import { LATEST_RELEASE } from "../../shared/project";
+import Text from "../../shared/i18n/Text.astro";
+import AudienceChoice from "./AudienceChoice.astro";
+---
+
+<div class="who">
+  <AudienceChoice />
+  <Text as="a" of="download" class="solid" data-for="human" href={LATEST_RELEASE} />
+  <CopyButton of="request" class="solid" data-for="agent" hidden />
+</div>

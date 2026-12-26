@@ -1,0 +1,45 @@
+---
+import font from "../generated/fonts/ancolia-mono.woff2?url";
+import SocialTags from "../features/share/SocialTags.astro";
+import "../features/theme/themes.css";
+import "../shared/styles/index.css";
+
+interface Props {
+  title: string;
+  /** Without one, the page stays out of search engines. */
+  description?: string;
+  class?: string;
+}
+
+const { title, description, class: className } = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description ? (
+      <SocialTags title={title} description={description} />
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <link rel="icon" href={`${root}/favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class:list={["page", className]}>
+      <slot />
+    </div>
+  </body>
+</html>
+
+<script>
+  import { translatePage } from "../shared/i18n/translate";
+  import { alignHeadings } from "../shared/headings";
+
+  translatePage();
+  alignHeadings();
+</script>

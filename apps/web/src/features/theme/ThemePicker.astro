@@ -1,0 +1,36 @@
+---
+import { label } from "../../shared/i18n/attributes";
+import { DEFAULT_THEME, THEMES } from "./theme";
+---
+
+<div class="choice hues" role="group" {...label("colors")}>
+  {THEMES.map((theme, i) => (
+    <button
+      type="button"
+      value={theme}
+      data-hue={theme}
+      aria-pressed={theme === DEFAULT_THEME}
+      {...label(`hues.${i}`)}
+    />
+  ))}
+</div>
+
+<script>
+  import { startThemePicker } from "./theme";
+
+  startThemePicker();
+</script>
+
+<style is:global>
+  .hues button {
+    width: clamp(56px, 5.4cqw, 76px);
+  }
+  .hues button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 3px var(--fg);
+  }
+  @container (max-width: 700px) {
+    .hues button {
+      width: auto;
+    }
+  }
+</style>

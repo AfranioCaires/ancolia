@@ -1,0 +1,123 @@
+---
+import { readData } from "../../shared/data/build";
+import { AXES, DEFAULT_AXES } from "../../shared/font/axes";
+import Text from "../../shared/i18n/Text.astro";
+import { label } from "../../shared/i18n/attributes";
+import { MAX_LENGTH } from "./sample";
+import { toSlider } from "./sliders";
+
+const { alternates } = readData("characters");
+---
+
+<section class="section">
+  <Text as="h2" of="tryIt" />
+  <input
+    class="sample"
+    type="text"
+    maxlength={MAX_LENGTH}
+    spellcheck="false"
+    autocomplete="off"
+    {...label("type")}
+  />
+  <div class="axes">
+    {AXES.map((axis, i) => {
+      const { low, high } = toSlider(axis);
+      const value = Math.abs(DEFAULT_AXES[axis.key]);
+      return (
+        <label>
+          <span>
+            <Text of={`axes.${i}`} />
+            <output>{value}</output>
+          </span>
+          <input
+            type="range"
+            min={low}
+            max={high}
+            step={axis.step}
+            value={value}
+            data-axis={axis.key}
+          />
+        </label>
+      );
+    })}
+  </div>
+  <div class="alternates">
+    {alternates.map(({ text, tag }, i) => (
+      <button type="button" class="tile" value={tag} data-character={text} aria-pressed="false">
+        <b style={{ fontFeatureSettings: `"${tag}"` }}>{text}</b>
+        <Text as="small" of={`alternates.${i}`} />
+      </button>
+    ))}
+  </div>
+  <div class="row">
+    <p class="lead summary"></p>
+    <Text as="button" of="reset" class="quiet reset" type="button" hidden />
+  </div>
+</section>
+
+<script>
+  import { startPlayground } from "./playground";
+
+  startPlayground();
+</script>
+
+<style is:global>
+  .sample {
+    --length: 13;
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% + 0.07em);
+    height: 1.35em;
+    margin-left: var(--overhang, 0);
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    caret-color: var(--glow);
+    font-size: min(190px, calc((100cqw - 2 * var(--edge)) / (var(--length) * 0.6 + 0.05)));
+    font-feature-settings: var(--features);
+    font-variation-settings: var(--axes);
+    line-height: 1.35;
+  }
+  .axes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 12px 40px;
+  }
+  .axes label > span {
+    display: flex;
+    justify-content: space-between;
+  }
+  .alternates {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(156px, 45%), 1fr));
+    gap: 8px;
+  }
+  .alternates button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 8px 18px;
+  }
+  .alternates b {
+    font-size: 72px;
+    font-weight: 400;
+    font-variation-settings: var(--axes);
+    line-height: 1.35;
+  }
+  .alternates small {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  @container (max-width: 700px) {
+    .alternates {
+      grid-template-rows: repeat(3, 1fr);
+      grid-template-columns: none;
+      grid-auto-columns: 42cqw;
+      grid-auto-flow: column;
+      margin-right: calc(-1 * var(--edge));
+      padding-right: var(--edge);
+      overflow-x: auto;
+    }
+  }
+</style>

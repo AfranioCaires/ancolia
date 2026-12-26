@@ -1,0 +1,70 @@
+.solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 0 22px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 0.3s;
+}
+
+.quiet {
+  align-self: flex-start;
+  min-height: 48px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.choice {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--dip);
+}
+
+.choice button {
+  min-height: 44px;
+  padding: 0 clamp(10px, 1.3cqw, 18px);
+  white-space: nowrap;
+}
+
+.tile {
+  background: var(--dip);
+}
+
+.choice:not(.hues) button[aria-pressed="true"],
+.plain[aria-pressed="true"],
+.tile[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (hover: hover) {
+  a:not(.solid):hover {
+    color: var(--glow);
+  }
+  .solid:hover {
+    background: var(--glow);
+  }
+}
+
+@container (max-width: 700px) {
+  .solid {
+    width: 100%;
+  }
+  .choice {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .choice button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 4px;
+  }
+}

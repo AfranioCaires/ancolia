@@ -1,0 +1,119 @@
+---
+import { readData } from "../../shared/data/build";
+import Text from "../../shared/i18n/Text.astro";
+import { label } from "../../shared/i18n/attributes";
+import { GROUPS, toGroup } from "./groups";
+
+const characters = readData("characters");
+---
+
+<section class="section">
+  <Text as="h2" of="inside" />
+  <div class="anatomy">
+    <svg role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+    <footer>
+      <p>
+        <strong></strong> <span></span>
+      </p>
+      <label>
+        <Text of="joined" />
+        <input type="range" min="0" max="100" value="100" {...label("split")} />
+        <Text of="apart" />
+      </label>
+    </footer>
+  </div>
+  <div class="groups" role="group" {...label("set")}>
+    {GROUPS.map((group, i) => (
+      <button type="button" class="plain" value={group} aria-pressed={i === 0}>
+        <Text of={`groups.${i}`} /> {toGroup(characters, group).length}
+      </button>
+    ))}
+  </div>
+  <div class="set characters"></div>
+  <button class="quiet all-characters" type="button"></button>
+</section>
+
+<script>
+  import { startAnatomy } from "./anatomy";
+
+  startAnatomy();
+</script>
+
+<style is:global>
+  .anatomy {
+    background: var(--dip);
+  }
+  .anatomy svg {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 36cqw, 560px);
+  }
+  .anatomy .part {
+    fill: var(--fg);
+    transition: opacity 0.3s;
+  }
+  .anatomy svg:has(.part:hover) .part:not(:hover) {
+    opacity: 0.3;
+  }
+  .anatomy .arms {
+    fill: none;
+    stroke: var(--soft);
+    stroke-width: 3;
+  }
+  .anatomy .handles {
+    fill: var(--dip);
+    stroke: var(--glow);
+    stroke-width: 4;
+  }
+  .anatomy .points {
+    fill: var(--glow);
+    stroke: var(--dip);
+    stroke-width: 3;
+  }
+  .anatomy footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    align-items: center;
+    gap: 0 40px;
+    padding: 0 24px 16px;
+  }
+  .anatomy label {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+  }
+  .groups {
+    display: flex;
+    gap: 4px;
+  }
+  .groups button {
+    flex: none;
+    min-height: 48px;
+    padding: 0 18px;
+  }
+  .characters {
+    font-variation-settings: var(--axes);
+  }
+  .characters .wide {
+    grid-column: span 2;
+  }
+  .characters .wider {
+    grid-column: span 3;
+  }
+  @container (max-width: 700px) {
+    .groups,
+    .characters {
+      margin: 0 calc(-1 * var(--edge));
+      padding: 0 var(--edge);
+      overflow-x: auto;
+    }
+    .characters {
+      grid-template-rows: repeat(6, 52px);
+      grid-template-columns: none;
+      grid-auto-columns: 52px;
+      grid-auto-flow: column;
+      scroll-snap-type: x proximity;
+    }
+  }
+</style>

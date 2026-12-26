@@ -1,0 +1,28 @@
+---
+import Text from "../i18n/Text.astro";
+import type { TextKey } from "../i18n/keys";
+
+interface Option {
+  value: string;
+  /** A name that is the same in every language, or the key of a translated text. */
+  name?: string;
+  key?: TextKey;
+}
+
+interface Props {
+  name: string;
+  options: Option[];
+  chosen: string;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { name, options, chosen, class: className, ...attributes } = Astro.props;
+---
+
+<div class:list={["choice", className]} role="group" data-choice={name} {...attributes}>
+  {options.map(({ value, name, key }) => {
+    const state = { type: "button", value, "aria-pressed": value === chosen } as const;
+    return key ? <Text as="button" of={key} {...state} /> : <button {...state}>{name}</button>;
+  })}
+</div>

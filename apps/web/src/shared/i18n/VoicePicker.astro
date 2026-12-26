@@ -1,0 +1,50 @@
+---
+import { label } from "./attributes";
+import { DEFAULT_VOICE, VOICES } from "./language";
+---
+
+<nav class="voices" {...label("voice")}>
+  {Object.keys(VOICES).map((voice) => (
+    <button type="button" value={voice} lang={voice} aria-pressed={voice === DEFAULT_VOICE}>
+      {voice.toUpperCase()}
+    </button>
+  ))}
+</nav>
+
+<script>
+  import { startVoicePicker } from "./voice-picker";
+
+  startVoicePicker();
+</script>
+
+<style is:global>
+  .voices {
+    position: absolute;
+    top: 12px;
+    right: calc(var(--edge) - 10px);
+    display: flex;
+  }
+  .voices button {
+    min-width: 40px;
+    height: 44px;
+    color: var(--soft);
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 6px;
+  }
+  .voices button[aria-pressed="true"] {
+    color: var(--fg);
+    font-weight: 700;
+    text-decoration-color: currentColor;
+  }
+  @container (max-width: 700px) {
+    .voices {
+      position: static;
+      order: -2;
+      justify-content: space-between;
+      padding: 8px calc(var(--edge) - 12px) 0;
+    }
+    .voices button {
+      min-width: 44px;
+    }
+  }
+</style>

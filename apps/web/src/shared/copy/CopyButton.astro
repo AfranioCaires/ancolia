@@ -1,0 +1,13 @@
+---
+import Text from "../i18n/Text.astro";
+
+interface Props {
+  of: string;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { of: name, class: className = "quiet", ...attributes } = Astro.props;
+---
+
+<Text as="button" of="copy" class={className} type="button" data-copy={name} {...attributes} />

@@ -1,0 +1,32 @@
+---
+import Anatomy from "../features/anatomy/Anatomy.astro";
+import { RESIDENT } from "../features/building/dimensions";
+import Icons from "../features/icons/Icons.astro";
+import GetFont from "../features/install/GetFont.astro";
+import Install from "../features/install/Install.astro";
+import Languages from "../features/languages/Languages.astro";
+import Ligatures from "../features/ligatures/Ligatures.astro";
+import Opening from "../features/opening/Opening.astro";
+import Playground from "../features/playground/Playground.astro";
+import Signature from "../features/signature/Signature.astro";
+import Weights from "../features/weights/Weights.astro";
+import Page from "../layouts/Page.astro";
+import { DESCRIPTION, NAME, TAGLINE } from "../shared/project";
+---
+
+<Page title={`${NAME}: ${TAGLINE.toLowerCase()}`} description={DESCRIPTION}>
+  <main>
+    <Opening word="ancolia" resident={RESIDENT}>
+      <h1>Ancolia</h1>
+      <GetFont slot="actions" />
+    </Opening>
+    <Weights />
+    <Playground />
+    <Anatomy />
+    <Languages />
+    <Ligatures />
+    <Icons />
+    <Install />
+  </main>
+  <Signature />
+</Page>

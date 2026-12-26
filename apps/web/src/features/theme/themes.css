@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --bg: #25285a;
+  --dip: #31356e;
+  --fg: #f0e9f5;
+  --soft: #c3c1e4;
+  --glow: #edb4c6;
+  --leaf: #9ccbbb;
+  --function: #a9baff;
+  --number: #f0c79a;
+  --window: #f0c79a;
+  --window-ink: #25285a;
+}
+
+:root[data-theme="lilac"] {
+  color-scheme: light;
+  --bg: #e3e3ef;
+  --dip: #d2d4e6;
+  --fg: #262a55;
+  --soft: #4c517f;
+  --glow: #8e3a5f;
+  --leaf: #2e6257;
+  --function: #34459f;
+  --number: #7f4210;
+  --window: #f1c27d;
+}
+
+:root[data-theme="sky"] {
+  color-scheme: light;
+  --bg: #dae8ec;
+  --dip: #c5dae1;
+  --fg: #12384f;
+  --soft: #365a6d;
+  --glow: #8a3158;
+  --leaf: #1f5f48;
+  --function: #1c4c99;
+  --number: #70400e;
+  --window: #f3c47f;
+}
+
+:root[data-theme="night"] {
+  --bg: #0c1130;
+  --dip: #171e47;
+  --fg: #dcdff3;
+  --soft: #a5acd6;
+  --glow: #c3b0ee;
+  --leaf: #8dbdb6;
+  --function: #8fb0f0;
+  --number: #ddbb93;
+  --window: #ddbb93;
+}
+
+[data-hue="lilac"] {
+  background: #c3c6ea;
+}
+[data-hue="sky"] {
+  background: #9fd0d8;
+}
+[data-hue="indigo"] {
+  background: #4a4fa3;
+}
+[data-hue="night"] {
+  background: #0c1130;
+}

@@ -1,0 +1,81 @@
+---
+import { label } from "../../shared/i18n/attributes";
+import { BUILDING } from "./dimensions";
+
+interface Props {
+  /** Each floor holds this word, one letter per window, readable only while the light is on. */
+  word: string;
+  /** The window that stays lit. With nobody home, the whole building goes dark. */
+  resident?: number;
+}
+
+const { word, resident } = Astro.props;
+const letters = [...word.repeat(BUILDING.floors)];
+const description =
+  resident === undefined ? { "aria-hidden": true } : { role: "img" as const, ...label("building") };
+const proportions = {
+  "--windows": word.length,
+  "--width": BUILDING.width,
+  "--padding": BUILDING.padding,
+  "--gap-between": BUILDING.gap,
+  "--letter": BUILDING.letter,
+};
+---
+
+<div class="building" style={proportions} {...description}>
+  {letters.map((letter, i) => (
+    <i class:list={["lit", { resident: i === resident }]}>{letter}</i>
+  ))}
+</div>
+
+<script>
+  import { startBuilding } from "./building";
+
+  startBuilding();
+</script>
+
+<style is:global>
+  .building {
+    --unit: min(1cqw, 15.1px);
+    position: absolute;
+    right: var(--edge);
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--windows), 1fr);
+    gap: calc(var(--gap-between) * var(--unit));
+    box-sizing: border-box;
+    width: calc(var(--width) * var(--unit));
+    padding: calc(var(--padding) * var(--unit));
+    background: var(--dip);
+    touch-action: pan-y;
+    user-select: none;
+    transition: background-color 1.1s;
+  }
+  .building i {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: var(--bg);
+    color: transparent;
+    font-size: calc(var(--letter) * var(--unit));
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1;
+    transition:
+      background-color 1.4s,
+      color 1.4s;
+  }
+  .building .lit {
+    background: var(--window);
+    color: var(--window-ink);
+    transition-duration: 0.15s;
+  }
+  @container (max-width: 700px) {
+    .building {
+      --unit: calc((100cqw - 2 * var(--edge)) / var(--width));
+      position: relative;
+      right: auto;
+      margin: 32px var(--edge) 0;
+    }
+  }
+</style>

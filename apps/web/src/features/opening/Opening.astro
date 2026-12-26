@@ -1,0 +1,71 @@
+---
+import Building from "../building/Building.astro";
+import VoicePicker from "../../shared/i18n/VoicePicker.astro";
+import ThemePicker from "../theme/ThemePicker.astro";
+
+interface Props {
+  word: string;
+  resident?: number;
+}
+---
+
+<section class="opening">
+  <slot />
+  <Building {...Astro.props} />
+  <VoicePicker />
+</section>
+<div class="controls row">
+  <ThemePicker />
+  <slot name="actions" />
+</div>
+
+<style is:global>
+  .opening {
+    position: relative;
+    display: grid;
+    align-items: end;
+    box-sizing: border-box;
+    height: clamp(540px, 49cqw, 740px);
+    padding: 0 var(--edge) clamp(20px, 3cqw, 44px);
+    overflow: hidden;
+  }
+  .opening h1 {
+    position: relative;
+    font-size: 12.8cqw;
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-indent: -0.061em;
+  }
+  .controls {
+    padding: 14px var(--edge);
+    background: var(--dip);
+    transition: background-color 1.1s;
+  }
+  .controls .choice {
+    background: var(--bg);
+  }
+  .controls .who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .controls .solid {
+    min-width: 160px;
+  }
+  @container (max-width: 700px) {
+    .opening {
+      height: auto;
+      padding: 0;
+    }
+    .opening h1 {
+      order: -1;
+      padding: 8px var(--edge) 0;
+      text-align: center;
+    }
+    .controls {
+      gap: 12px;
+      padding: 16px var(--edge);
+    }
+  }
+</style>

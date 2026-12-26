@@ -1,0 +1,92 @@
+---
+import { version } from "../../../../../packages/webfont/package.json";
+import { LICENSE, RELEASES, REPOSITORY } from "../../shared/project";
+import Text from "../../shared/i18n/Text.astro";
+import { label } from "../../shared/i18n/attributes";
+import type { TextKey } from "../../shared/i18n/keys";
+
+const [major, minor] = version.split(".");
+const links: { href: string; key: TextKey; value: string }[] = [
+  { href: REPOSITORY, key: "code", value: "GitHub" },
+  { href: RELEASES, key: "version", value: `${major}.${minor}` },
+  { href: LICENSE, key: "license", value: "MIT" },
+];
+---
+
+<footer>
+  <nav class="links" {...label("project")}>
+    {links.map(({ href, key, value }) => (
+      <a href={href}>
+        <Text of={key} />
+        <strong>{value}</strong>
+      </a>
+    ))}
+  </nav>
+  <div class="giant" role="img" aria-label="Ancolia">
+    {[..."Ancolia"].map((letter) => (
+      <span>{letter}</span>
+    ))}
+  </div>
+</footer>
+
+<script>
+  import { startSignature } from "./signature";
+
+  startSignature();
+</script>
+
+<style is:global>
+  .page > footer {
+    padding-bottom: var(--gap);
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 0 var(--edge);
+  }
+  .links a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 16px;
+    box-sizing: border-box;
+    min-height: 84px;
+    padding: 12px 24px;
+    background: var(--dip);
+    text-decoration: none;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .giant {
+    height: 0.8em;
+    margin: var(--gap) var(--edge) 0;
+    font-size: calc((100cqw - 2 * var(--edge)) / 4.059);
+    font-weight: 300;
+    line-height: 0.8em;
+    text-indent: -0.061em;
+    white-space: nowrap;
+    cursor: default;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .giant span {
+    transition: color 0.35s;
+  }
+  @media (hover: hover) {
+    .links a:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+  }
+  @container (max-width: 700px) {
+    .links a {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px 16px;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+.page {
+  --edge: clamp(20px, 4cqw, 72px);
+  --gap: clamp(72px, 10cqw, 152px);
+  --step: clamp(28px, 3.4cqw, 52px);
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.5 "Ancolia Mono",
+    ui-monospace,
+    monospace;
+  transition:
+    background-color 1.1s,
+    color 1.1s;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step);
+  padding: var(--gap) var(--edge) 0;
+}
+
+.section:last-of-type {
+  padding-bottom: var(--gap);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.row > .solid:last-child {
+  margin-left: auto;
+}
+
+.lead {
+  font-size: 20px;
+}
+
+@container (max-width: 700px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .row > .solid:last-child {
+    margin-left: 0;
+  }
+}
+
+.set {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  grid-auto-rows: 56px;
+  align-content: start;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.set button {
+  white-space: pre;
+  scroll-snap-align: start;
+}
+
+.set [aria-pressed="true"] {
+  background: var(--glow);
+  color: var(--bg);
+}
+
+.code span {
+  color: var(--color, inherit);
+}

@@ -1,0 +1,14 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+import { type TextKey, findText } from "./keys";
+import en from "./words/en";
+
+type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & { of: TextKey };
+
+/** An element whose text follows the page language. */
+const { as: Tag = "span", of: key, ...attributes } = Astro.props;
+---
+
+<Tag data-say={key} {...attributes}>
+  {findText(en, key)}
+</Tag>

@@ -1,0 +1,15 @@
+---
+import Choice from "../../shared/choice/Choice.astro";
+import { label } from "../../shared/i18n/attributes";
+import { DEFAULT_AUDIENCE } from "./audience";
+---
+
+<Choice
+  name="audience"
+  chosen={DEFAULT_AUDIENCE}
+  options={[
+    { value: "human", key: "human" },
+    { value: "agent", key: "agent" },
+  ]}
+  {...label("who")}
+/>

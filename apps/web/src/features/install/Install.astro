@@ -1,0 +1,119 @@
+---
+import Choice from "../../shared/choice/Choice.astro";
+import CopyButton from "../../shared/copy/CopyButton.astro";
+import { LATEST_RELEASE } from "../../shared/project";
+import Text from "../../shared/i18n/Text.astro";
+import { label } from "../../shared/i18n/attributes";
+import en from "../../shared/i18n/words/en";
+import AudienceChoice from "./AudienceChoice.astro";
+import { DEFAULT_EDITOR, EDITORS } from "./editors";
+import { DEFAULT_MANAGER, MANAGERS } from "./packages";
+import { DEFAULT_SYSTEM } from "./steps";
+
+const toOptions = (names: object) => Object.keys(names).map((name) => ({ value: name, name }));
+---
+
+<section class="section">
+  <div class="row">
+    <Text as="h2" of="install" />
+    <AudienceChoice />
+  </div>
+  <div class="columns" data-for="human">
+    <div>
+      <Choice
+        name="system"
+        chosen={DEFAULT_SYSTEM}
+        options={toOptions(en.steps)}
+        {...label("system")}
+      />
+      <div class="panel web" hidden>
+        <Choice
+          name="manager"
+          chosen={DEFAULT_MANAGER}
+          options={toOptions(MANAGERS)}
+          aria-label="npm"
+        />
+        <div class="code command"></div>
+        <CopyButton of="command" />
+      </div>
+      <ol class="steps"></ol>
+      <Text as="a" of="download" class="solid desktop" href={LATEST_RELEASE} />
+    </div>
+    <div>
+      <Choice
+        name="editor"
+        chosen={DEFAULT_EDITOR}
+        options={toOptions(EDITORS)}
+        aria-label="Editor"
+      />
+      <div class="panel">
+        <div class="code settings"></div>
+        <CopyButton of="settings" />
+      </div>
+    </div>
+  </div>
+  <div class="panel" data-for="agent" hidden>
+    <p class="request"></p>
+    <CopyButton of="request" />
+  </div>
+</section>
+
+<script>
+  import { startInstall } from "./install";
+
+  startInstall();
+</script>
+
+<style is:global>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    align-items: start;
+    gap: 32px clamp(32px, 6cqw, 96px);
+  }
+  .columns > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+  }
+  .columns ol {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+    padding-left: 1.76em;
+    font-size: 20px;
+  }
+  .columns li {
+    padding-left: 8px;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 24px 12px;
+    background: var(--dip);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .panel > .choice {
+    align-self: flex-start;
+    margin: 0 -4px 12px;
+  }
+  .panel > .quiet {
+    align-self: flex-end;
+    margin-top: auto;
+  }
+  .columns .panel {
+    min-height: 192px;
+  }
+  .command {
+    font-size: 20px;
+  }
+  .request {
+    font-size: clamp(16px, 1.7cqw, 22px);
+  }
+</style>
